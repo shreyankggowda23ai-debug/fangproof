@@ -45,8 +45,10 @@ Verdict: FAILED
 ```
 
 Property kinds: `no_crash`, `returns_type` (`type`: int/float/number/str/
-bool/list/dict/none), `expr` (restricted Python expression over the param
-names + `result`/`error`, optional `when` guard). Param types: `int`,
+bool/list/dict/tuple/set/none), `expr` (whitelist-evaluated expression over param
+names + `result`/`error` — no attribute access, no imports, only approved
+safe calls; optional `when` guard. A guard that never fires **fails** the
+property instead of passing vacuously.) Param types: `int`,
 `float`, `str`, `bool`, `list`/`list_int`, each with edge values
 (`min-1, min, min+1, -1, 0, 1, max-1, max, max+1`, empty/unicode/huge
 strings…), `nullable: true` adds `None`. Seeded random combos fill the
@@ -72,17 +74,21 @@ After writing any function, prove it before you show me:
 
 ## Safety & honesty
 
-- Candidate code runs in a **subprocess with a timeout**, in a temp
-  directory, with a scrubbed environment. That isolates crashes and hangs —
-  it is **not** a security sandbox against malicious code (the code runs
-  with your user permissions). Scan untrusted code with
+- Candidate code runs in a **subprocess with a timeout that kills the
+  whole process tree**, in a temp directory, with a scrubbed environment
+  and size-capped output/results. That isolates crashes, hangs and output
+  flooding — it is **not** a security sandbox against malicious code (the
+  code runs with your user permissions). Scan untrusted code with
   [SkillSentry](https://github.com/shreyankggowda23ai-debug/skillsentry)
   first; use ProofCheck on code you wrote or generated.
 - Property expressions from the spec are evaluated with restricted
   builtins. Specs are trusted input — treat them as code.
 - **"PROVED" means survived the generated domain** (edges + seeded random
   cases up to `--max-cases`), not a mathematical proof like AnTT. The
-  report always says so. No overselling.
+  report always says so. No overselling. Candidate modules are
+  single-file (sibling imports unsupported) and functions should be pure —
+  stateful/random/time-based code may not reproduce a counterexample on
+  replay.
 
 ## Development
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proofcheck"
-version = "1.0.0"
+version = "1.1.0"
 description = "Edge-case proof checker for AI-generated Python: spec it, break it with counterexamples, loop until PROVED."
 readme = "README.md"
 license = { text = "MIT" }
