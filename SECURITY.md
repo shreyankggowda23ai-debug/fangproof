@@ -1,6 +1,6 @@
 # Security notes
 
-ProofCheck executes candidate code — that is its purpose — so be precise
+FangProof executes candidate code — that is its purpose — so be precise
 about the trust boundary:
 
 - Candidate code runs in a **child process** with a timeout that kills the

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""ProofCheck: prove-it-or-break-it verification for AI-generated Python.
+"""FangProof: prove-it-or-break-it verification for AI-generated Python.
 
 You give it a tiny spec (function + input domains + properties that must
-always hold). ProofCheck generates boundary/edge-case inputs, runs the
+always hold). FangProof generates boundary/edge-case inputs, runs the
 function in a time-boxed subprocess, and checks every property.
 
 Verdict is PROVED (survived the whole generated domain) or FAILED with a
@@ -11,7 +11,7 @@ AI agent can fix and re-loop in seconds. This is proof by exhaustive edge
 testing, NOT mathematical proof (see README).
 
 Usage:
-    python proofcheck.py check candidate.py --spec spec.json [--json out.json]
+    python fangproof.py check candidate.py --spec spec.json [--json out.json]
 
 Exit codes: 0 PROVED · 1 FAILED (counterexample found) ·
             2 runner ERROR (timeout / missing function / child crash) ·
@@ -43,14 +43,14 @@ except BaseException:
     traceback.print_exc()
     sys.exit(41)
 if not hasattr(mod, data["function"]):
-    print("PROOFCHECK_NO_FUNCTION: " + data["function"], file=sys.stderr)
+    print("FANGPROOF_NO_FUNCTION: " + data["function"], file=sys.stderr)
     sys.exit(42)
 fn = getattr(mod, data["function"])
 if not callable(fn):
-    print("PROOFCHECK_NOT_CALLABLE: " + data["function"], file=sys.stderr)
+    print("FANGPROOF_NOT_CALLABLE: " + data["function"], file=sys.stderr)
     sys.exit(42)
 if inspect.iscoroutinefunction(fn) or inspect.isgeneratorfunction(fn):
-    print("PROOFCHECK_UNSUPPORTED: async/generator functions are not supported", file=sys.stderr)
+    print("FANGPROOF_UNSUPPORTED: async/generator functions are not supported", file=sys.stderr)
     sys.exit(43)
 
 def safe_repr(o):
@@ -456,7 +456,7 @@ def decode_value(node):
                 except TypeError:
                     out[safe_repr(k)] = decode_value(pair[1])
         return out
-    return ("__proofcheck_other__", node.get("type"), node.get("repr"))
+    return ("__fangproof_other__", node.get("type"), node.get("repr"))
 
 
 def run_cases(module_path, func_name, cases, timeout):
@@ -602,7 +602,7 @@ class _Parser(argparse.ArgumentParser):
 
 
 def main(argv=None):
-    ap = _Parser(description="ProofCheck: edge-test AI code against a spec. PROVED or FAILED-with-counterexample.")
+    ap = _Parser(description="FangProof: edge-test AI code against a spec. PROVED or FAILED-with-counterexample.")
     ap.add_argument("code", help="Candidate .py file to check")
     ap.add_argument("--spec", required=True, help="Spec JSON file")
     ap.add_argument("--json", dest="json_out", default=None, help="Write JSON report to this path")
@@ -645,7 +645,7 @@ def main(argv=None):
         return 3
 
     print("=" * 64)
-    print("ProofCheck (edge-testing verdicts, not mathematical proof)")
+    print("FangProof (edge-testing verdicts, not mathematical proof)")
     print(f"Target : {code_path.name} :: {func_name}")
     print(f"Cases  : {len(cases)} generated (seed={args.seed})")
     print("=" * 64)

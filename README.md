@@ -1,8 +1,8 @@
-# ProofCheck
+# FangProof
 
 **Don't trust AI-generated code. Prove it — then break it on purpose, before it breaks you.**
 
-AI assistants write code fast, mostly by guessing. ProofCheck is the loop
+AI assistants write code fast, mostly by guessing. FangProof is the loop
 breaker: you hand it a tiny **spec** (what the function must always do),
 and it attacks the function with boundary and edge-case inputs in a
 time-boxed subprocess. Survives everything → `PROVED`. Breaks → `FAILED`
@@ -10,13 +10,13 @@ with the **exact counterexample input** that broke it, so you (or your AI
 agent) can fix and re-run in seconds.
 
 Inspired by Anthropic's Rattle + AnTT research (agents that must *prove*
-their code won't crash, with fast compile-check loops) — ProofCheck brings
+their code won't crash, with fast compile-check loops) — FangProof brings
 the same prove→fix→prove loop to ordinary Python today.
 
 ## Quick start
 
 ```bash
-python proofcheck.py check candidate.py --spec spec.json
+python fangproof.py check candidate.py --spec spec.json
 ```
 
 `spec.json` — inputs domains + properties that must always hold:
@@ -66,7 +66,7 @@ custom instructions):
 After writing any function, prove it before you show me:
 1. Write a spec.json (params with types/ranges + properties that must hold;
    always include no_crash).
-2. Run: python proofcheck.py check <file> --spec spec.json
+2. Run: python fangproof.py check <file> --spec spec.json
 3. If FAILED: read the counterexample, fix the code, re-run. Loop until
    PROVED (max 5 rounds, then report the stuck counterexample to me).
 4. Never claim code works without a PROVED run or a shown counterexample.
@@ -80,7 +80,7 @@ After writing any function, prove it before you show me:
   flooding — it is **not** a security sandbox against malicious code (the
   code runs with your user permissions). Scan untrusted code with
   [SkillSentry](https://github.com/shreyankggowda23ai-debug/skillsentry)
-  first; use ProofCheck on code you wrote or generated.
+  first; use FangProof on code you wrote or generated.
 - Property expressions from the spec are evaluated with restricted
   builtins. Specs are trusted input — treat them as code.
 - **"PROVED" means survived the generated domain** (edges + seeded random

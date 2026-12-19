@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "proofcheck"
+name = "fangproof"
 version = "1.1.0"
 description = "Edge-case proof checker for AI-generated Python: spec it, break it with counterexamples, loop until PROVED."
 readme = "README.md"
@@ -12,7 +12,7 @@ requires-python = ">=3.9"
 dependencies = []
 
 [project.scripts]
-proofcheck = "proofcheck:main"
+fangproof = "fangproof:main"
 
 [tool.setuptools]
-py-modules = ["proofcheck"]
+py-modules = ["fangproof"]

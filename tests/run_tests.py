@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ProofCheck regression tests (stdlib only). Run: python3 tests/run_tests.py"""
+"""FangProof regression tests (stdlib only). Run: python3 tests/run_tests.py"""
 import json
 import subprocess
 import sys
@@ -13,7 +13,7 @@ FAILURES = []
 
 def run(*args):
     return subprocess.run(
-        [sys.executable, str(ROOT / "proofcheck.py"), *args],
+        [sys.executable, str(ROOT / "fangproof.py"), *args],
         capture_output=True, text=True, timeout=180,
     )
 
