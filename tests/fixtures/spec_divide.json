@@ -1,0 +1,13 @@
+{
+  "function": "divide",
+  "params": [
+    {"name": "a", "type": "int", "min": -100, "max": 100},
+    {"name": "b", "type": "int", "min": -10, "max": 10}
+  ],
+  "properties": [
+    {"name": "never_crashes", "kind": "no_crash"},
+    {"name": "div_by_zero_is_none", "kind": "expr", "when": "b == 0", "expr": "result is None"},
+    {"name": "positive_when_same_sign", "kind": "expr", "when": "b != 0 and a * b > 0", "expr": "result is not None and result > 0"},
+    {"name": "returns_number_or_none", "kind": "expr", "expr": "result is None or isinstance(result, (int, float))"}
+  ]
+}

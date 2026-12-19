@@ -1,0 +1,9 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  proof-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ProofCheck regression tests
+        run: python3 tests/run_tests.py
